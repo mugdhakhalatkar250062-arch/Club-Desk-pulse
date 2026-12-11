@@ -1,0 +1,14 @@
+{
+  "name": "club-event-planner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "check": "node src/check.cjs",
+    "start": "node src/server.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "people": [
+    {
+      "id": "ananya",
+      "name": "Ananya",
+      "role": "Event lead",
+      "responsibility": "Owns event goals and signs off on critical work."
+    },
+    {
+      "id": "aditi",
+      "name": "Aditi",
+      "role": "Operations",
+      "responsibility": "Books rooms and coordinates equipment."
+    },
+    {
+      "id": "meera",
+      "name": "Meera",
+      "role": "Registration",
+      "responsibility": "Owns forms and attendee check-in."
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan",
+      "role": "Design and outreach",
+      "responsibility": "Prepares posters and partner messages."
+    },
+    {
+      "id": "dev",
+      "name": "Dev",
+      "role": "Technical coordinator",
+      "responsibility": "Prepares starter kits and judging materials."
+    },
+    {
+      "id": "riya",
+      "name": "Riya",
+      "role": "Secretary",
+      "responsibility": "Coordinates the club calendar and follows up on decisions."
+    }
+  ],
+  "events": [
+    {
+      "id": "build-day",
+      "title": "Winter Build Day",
+      "goal": "Host an eight-hour build event for 60 students.",
+      "day": "2026-12-26",
+      "tasks": [
+        {
+          "id": "build-day-01",
+          "title": "Confirm venue",
+          "ownerId": "aditi",
+          "status": "blocked",
+          "essential": true,
+          "note": "Tentative hold only. Written confirmation pending.",
+          "due": "2026-12-25"
+        },
+        {
+          "id": "build-day-02",
+          "title": "Draft registration form",
+          "ownerId": "meera",
+          "status": "submitted",
+          "essential": false,
+          "note": "Form draft shared for review.",
+          "due": "2026-12-24"
+        },
+        {
+          "id": "build-day-03",
+          "title": "Design event poster",
+          "ownerId": "rohan",
+          "status": "submitted",
+          "essential": false,
+          "note": "Poster v2 in design folder. Venue line pending.",
+          "due": "2026-12-23"
+        },
+        {
+          "id": "build-day-04",
+          "title": "Prepare partner outreach",
+          "ownerId": "rohan",
+          "status": "submitted",
+          "essential": false,
+          "note": "Draft message ready for review.",
+          "due": "2026-12-22"
+        },
+        {
+          "id": "build-day-05",
+          "title": "Prepare starter repository",
+          "ownerId": "dev",
+          "status": "submitted",
+          "essential": true,
+          "note": "Starter snapshot uploaded to the club drive.",
+          "due": "2026-12-21"
+        },
+        {
+          "id": "build-day-06",
+          "title": "Check accessibility",
+          "ownerId": null,
+          "status": "submitted",
+          "essential": false,
+          "note": "Imported from the old board. No owner recorded.",
+          "due": "2026-12-26"
+        },
+        {
+          "id": "build-day-07",
+          "title": "Agree event theme",
+          "ownerId": "ananya",
+          "status": "approved",
+          "essential": false,
+          "note": "Committee approved the build-day theme.",
+          "due": "2026-12-25"
+        },
+        {
+          "id": "build-day-08",
+          "title": "Set participant capacity",
+          "ownerId": "meera",
+          "status": "approved",
+          "essential": false,
+          "note": "Committee agreed to cap signups at 60.",
+          "due": "2026-12-24"
+        },
+        {
+          "id": "build-day-09",
+          "title": "Draft judging schedule",
+          "ownerId": "dev",
+          "status": "approved",
+          "essential": false,
+          "note": "Three judging blocks approved.",
+          "due": "2026-12-23"
+        },
+        {
+          "id": "build-day-10",
+          "title": "Set volunteer call time",
+          "ownerId": "aditi",
+          "status": "approved",
+          "essential": false,
+          "note": "Volunteer briefing set for 8:30 AM.",
+          "due": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "canva",
+      "title": "Canva Workshop",
+      "goal": "Help first-time designers produce a readable event poster.",
+      "day": "2026-12-30",
+      "tasks": [
+        {
+          "id": "canva-01",
+          "title": "Reserve the computer lab",
+          "ownerId": "aditi",
+          "status": "open",
+          "essential": true,
+          "note": "",
+          "due": "2026-12-29"
+        },
+        {
+          "id": "canva-02",
+          "title": "Confirm speaker topic",
+          "ownerId": "ananya",
+          "status": "blocked",
+          "essential": true,
+          "note": "Waiting for the speaker to reply.",
+          "due": "2026-12-28"
+        },
+        {
+          "id": "canva-03",
+          "title": "Draft signup form",
+          "ownerId": "meera",
+          "status": "open",
+          "essential": false,
+          "note": "",
+          "due": "2026-12-27"
+        },
+        {
+          "id": "canva-04",
+          "title": "Collect example posters",
+          "ownerId": "rohan",
+          "status": "approved",
+          "essential": false,
+          "note": "Three practice layouts selected.",
+          "due": "2026-12-26"
+        },
+        {
+          "id": "canva-05",
+          "title": "Prepare the attendee handout",
+          "ownerId": "dev",
+          "status": "open",
+          "essential": false,
+          "note": "",
+          "due": "2026-12-25"
+        },
+        {
+          "id": "canva-06",
+          "title": "Test the design lab projector",
+          "ownerId": "aditi",
+          "status": "open",
+          "essential": true,
+          "note": "",
+          "due": "2026-12-30"
+        },
+        {
+          "id": "canva-07",
+          "title": "Share reminder with class reps",
+          "ownerId": "rohan",
+          "status": "open",
+          "essential": false,
+          "note": "",
+          "due": "2026-12-29"
+        },
+        {
+          "id": "canva-08",
+          "title": "Recruit two check-in volunteers",
+          "ownerId": "meera",
+          "status": "submitted",
+          "essential": false,
+          "note": "Two volunteers confirmed in chat.",
+          "due": "2026-12-28"
+        },
+        {
+          "id": "canva-09",
+          "title": "Print practice briefs",
+          "ownerId": null,
+          "status": "open",
+          "essential": false,
+          "note": "",
+          "due": "2026-12-27"
+        },
+        {
+          "id": "canva-10",
+          "title": "Confirm the session run sheet",
+          "ownerId": "riya",
+          "status": "approved",
+          "essential": false,
+          "note": "Run sheet signed off in the weekly meeting.",
+          "due": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "showcase",
+      "title": "Project Showcase",
+      "goal": "Give student teams time to show working prototypes.",
+      "day": "2027-01-23",
+      "tasks": [
+        {
+          "id": "showcase-01",
+          "title": "Collect demo nominations",
+          "ownerId": null,
+          "status": "open",
+          "essential": false,
+          "note": "",
+          "due": "2027-01-22"
+        },
+        {
+          "id": "showcase-02",
+          "title": "Draft judging criteria",
+          "ownerId": "dev",
+          "status": "submitted",
+          "essential": false,
+          "note": "Criteria in review.",
+          "due": "2027-01-21"
+        },
+        {
+          "id": "showcase-03",
+          "title": "Reserve presentation rooms",
+          "ownerId": "aditi",
+          "status": "open",
+          "essential": true,
+          "note": "",
+          "due": "2027-01-20"
+        },
+        {
+          "id": "showcase-04",
+          "title": "Approve stage schedule",
+          "ownerId": "ananya",
+          "status": "open",
+          "essential": true,
+          "note": "",
+          "due": "2027-01-19"
+        },
+        {
+          "id": "showcase-05",
+          "title": "Confirm the volunteer rota",
+          "ownerId": "meera",
+          "status": "open",
+          "essential": false,
+          "note": "",
+          "due": "2027-01-18"
+        },
+        {
+          "id": "showcase-06",
+          "title": "Check power at demo tables",
+          "ownerId": "aditi",
+          "status": "blocked",
+          "essential": true,
+          "note": "Facilities team needs the final floor plan.",
+          "due": "2027-01-23"
+        },
+        {
+          "id": "showcase-07",
+          "title": "Share the event announcement",
+          "ownerId": "rohan",
+          "status": "approved",
+          "essential": false,
+          "note": "Announcement sent to department groups.",
+          "due": "2027-01-22"
+        },
+        {
+          "id": "showcase-08",
+          "title": "Confirm guest judges",
+          "ownerId": "riya",
+          "status": "submitted",
+          "essential": true,
+          "note": "Three replies received. Need final confirmation.",
+          "due": "2027-01-21"
+        },
+        {
+          "id": "showcase-09",
+          "title": "Set up demo check-in",
+          "ownerId": "meera",
+          "status": "open",
+          "essential": false,
+          "note": "",
+          "due": "2027-01-20"
+        },
+        {
+          "id": "showcase-10",
+          "title": "Prepare on-site signage",
+          "ownerId": "rohan",
+          "status": "open",
+          "essential": false,
+          "note": "",
+          "due": "2027-01-19"
+        }
+      ]
+    }
+  ]
+}

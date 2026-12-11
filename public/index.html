@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClubDesk Pulse · AI College Club &amp; Event Intelligence</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <section id="login" class="login-layout" hidden>
+    <div class="login-cover">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <strong>ClubDesk Pulse</strong>
+          <small>Event Intelligence</small>
+        </div>
+      </div>
+      <div class="cover-hero">
+        <p class="eyebrow">Midnight Tech · Campus Circle Operations</p>
+        <h1>Run college clubs<br>with live clarity.</h1>
+        <p class="cover-sub">Turn raw meeting notes into approved tasks, catch volunteer clashes early, verify proof of completion, and track honest event readiness.</p>
+        <div class="cover-highlights">
+          <span>Meeting-to-Task AI</span>
+          <span>Workload Balancer</span>
+          <span>Conflict Detector</span>
+          <span>Proof Verification</span>
+        </div>
+      </div>
+      <p class="cover-foot">Campus Circle · Centralized Club Intelligence Workspace</p>
+    </div>
+    <div class="login-panel">
+      <div class="login-inner">
+        <h2>Sign in to ClubDesk Pulse</h2>
+        <p>Choose a club role or enter your workspace credentials.</p>
+        <form id="login-form">
+          <label>Email<input name="email" type="email" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <p id="login-error" class="error" role="alert"></p>
+          <button class="primary" type="submit">Sign in</button>
+        </form>
+        <div id="demo-accounts">
+          <h3>Quick demo accounts</h3>
+          <button type="button" data-account="riya">Riya · Secretary</button>
+          <button type="button" data-account="ananya">Ananya · Event lead</button>
+          <button type="button" data-account="aditi">Aditi · Operations</button>
+          <button type="button" data-account="meera">Meera · Registration</button>
+          <button type="button" data-account="rohan">Rohan · Outreach</button>
+          <button type="button" data-account="dev">Dev · Technical</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <strong>ClubDesk Pulse</strong>
+          <small>Club Intelligence</small>
+        </div>
+      </div>
+      <div class="org">Campus Circle · Active Workspace</div>
+      <div class="event-nav">
+        <div class="side-heading">
+          <h2>Events</h2>
+          <button id="new-event" type="button" aria-label="New event" title="New event" hidden>+</button>
+        </div>
+        <nav id="event-list" aria-label="Events"></nav>
+      </div>
+      <div class="account">
+        <span class="avatar" id="avatar" aria-hidden="true"></span>
+        <div class="account-meta"><strong id="account-name"></strong><small id="account-role"></small></div>
+        <button id="sign-out" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="overline">
+        <span>ClubDesk Pulse / Events</span>
+        <span id="event-date"></span>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+      <div id="loading-state" class="loading-card" hidden>
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Analyzing event readiness, workload, and schedule conflicts…</span>
+      </div>
+
+      <section id="event-board" hidden aria-labelledby="event-title">
+        <header class="event-header">
+          <div class="event-title-wrap">
+            <p id="event-status" class="pill"></p>
+            <h1 id="event-title"></h1>
+            <p id="goal"></p>
+          </div>
+          <div class="event-actions">
+            <button id="ask-ai" type="button" class="accent-outline" aria-haspopup="dialog">✦ Ask Pulse AI</button>
+            <button id="open-notes-tab" type="button" hidden>Meeting Notes AI</button>
+            <button id="new-task" class="primary" type="button" hidden>+ Add task</button>
+          </div>
+        </header>
+
+        <div class="metrics">
+          <article class="metric metric-ring">
+            <div class="ring-wrap" aria-hidden="true">
+              <svg viewBox="0 0 80 80" class="ring-svg">
+                <circle class="ring-track" cx="40" cy="40" r="33"></circle>
+                <circle id="readiness-ring" class="ring-fill" cx="40" cy="40" r="33"></circle>
+              </svg>
+              <span id="ring-label" class="ring-value">0%</span>
+            </div>
+            <div>
+              <h2>Smart Readiness</h2>
+              <strong id="progress"></strong>
+              <progress id="progress-bar" max="100"></progress>
+              <span id="progress-detail"></span>
+            </div>
+          </article>
+          <article class="metric">
+            <h2>Verified &amp; Approved</h2>
+            <strong id="approved"></strong>
+            <span id="evidence-detail">Proof coverage</span>
+          </article>
+          <article class="metric">
+            <h2>Pending &amp; Review</h2>
+            <strong id="review"></strong>
+            <span id="pending-detail">Submissions to verify</span>
+          </article>
+          <article class="metric">
+            <h2>Blockers &amp; Conflicts</h2>
+            <strong id="blocked"></strong>
+            <span id="blocked-detail">Tasks &amp; schedule risks</span>
+          </article>
+        </div>
+
+        <section class="panel distribution-panel" aria-label="Task status distribution">
+          <div class="distribution-top">
+            <div>
+              <h2>Task Health Breakdown</h2>
+              <p id="readiness-reasons" class="muted-line"></p>
+            </div>
+            <div class="legend">
+              <span><i class="dot approved"></i>Approved</span>
+              <span><i class="dot submitted"></i>Awaiting review</span>
+              <span><i class="dot open"></i>Open</span>
+              <span><i class="dot blocked"></i>Blocked</span>
+            </div>
+          </div>
+          <div id="status-bar" class="status-bar" role="img" aria-label="Task distribution"></div>
+        </section>
+
+        <div id="attention-strip" class="attention" hidden></div>
+
+        <nav class="views" id="views" aria-label="Event views">
+          <button type="button" data-view="board" aria-pressed="true">Task board</button>
+          <button type="button" data-view="pulse" aria-pressed="false">Pulse Intelligence <span id="pulse-badge" class="tab-badge" hidden></span></button>
+          <button type="button" data-view="notes" aria-pressed="false">Meeting-to-Task AI <span id="drafts-badge" class="tab-badge" hidden></span></button>
+          <button type="button" data-view="team" aria-pressed="false">Team &amp; Workload</button>
+          <button type="button" data-view="history" aria-pressed="false">Activity</button>
+        </nav>
+
+        <section id="board" class="panel" aria-labelledby="board-heading">
+          <div class="panel-top">
+            <h2 id="board-heading">Tasks</h2>
+            <div class="filters">
+              <input id="task-search" type="search" placeholder="Search tasks or owners" aria-label="Search tasks">
+              <select id="task-filter" aria-label="Filter tasks">
+                <option value="">All statuses</option>
+                <option value="mine">My tasks</option>
+                <option value="unassigned">Unassigned</option>
+                <option value="open">Open</option>
+                <option value="blocked">Blocked</option>
+                <option value="submitted">Awaiting review</option>
+                <option value="approved">Approved</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Owner</th>
+                  <th scope="col">Due</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="sr-only">Details</span></th>
+                </tr>
+              </thead>
+              <tbody id="tasks"></tbody>
+            </table>
+          </div>
+          <p id="empty" class="empty" hidden></p>
+        </section>
+
+        <section id="pulse" class="pulse-grid" hidden aria-label="Pulse Intelligence Dashboard">
+          <article class="panel">
+            <div class="panel-top">
+              <div>
+                <h2>AI Preparation Insights</h2>
+                <p class="muted-line">Generated live from task states, deadlines, and verification gaps</p>
+              </div>
+            </div>
+            <ul id="insights-list" class="pulse-list"></ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-top">
+              <div>
+                <h2>Event Conflict Detector</h2>
+                <p class="muted-line">Overlapping schedules, volunteer double-bookings, and deadline risks</p>
+              </div>
+            </div>
+            <ul id="conflicts-list" class="pulse-list"></ul>
+          </article>
+
+          <article class="panel pulse-wide">
+            <div class="panel-top">
+              <div>
+                <h2>Smart Workload Balancer</h2>
+                <p class="muted-line">Cross-event task distribution &amp; recommended members for new assignments</p>
+              </div>
+            </div>
+            <div id="workload-bars" class="workload-grid"></div>
+          </article>
+        </section>
+
+        <section id="notes" class="panel" hidden aria-labelledby="notes-heading">
+          <div class="panel-top">
+            <div>
+              <h2 id="notes-heading">AI Meeting-to-Task Generator</h2>
+              <p class="muted-line">Paste raw club notes to extract tasks, owners, and deadlines. Leads review and approve before adding to the board.</p>
+            </div>
+            <button id="load-sample-notes" type="button" class="quiet">Load sample club notes</button>
+          </div>
+          <form id="notes-form" class="notes-form">
+            <label>
+              Meeting notes
+              <textarea id="meeting-notes-input" rows="5" maxlength="16000" placeholder="Example:&#10;- Rohan can design the event poster by Dec 21&#10;- Aditi needs written confirmation for Seminar Hall B&#10;- Nobody volunteered for accessibility check" required></textarea>
+            </label>
+            <p id="notes-error" class="error" role="alert"></p>
+            <div class="notes-actions">
+              <button id="generate-drafts-btn" type="submit" class="primary">✦ Generate Task Drafts</button>
+            </div>
+          </form>
+          <div class="drafts-header">
+            <h3>Pending Lead Approval (<span id="drafts-count">0</span>)</h3>
+          </div>
+          <ul id="drafts-list" class="drafts-list"></ul>
+        </section>
+
+        <section id="team" class="panel" hidden aria-labelledby="team-heading">
+          <div class="panel-top">
+            <div>
+              <h2 id="team-heading">Club Team &amp; Live Workload</h2>
+              <p class="muted-line">Ranked availability across all club events</p>
+            </div>
+          </div>
+          <ul id="people" class="records"></ul>
+        </section>
+
+        <section id="history" class="panel" hidden aria-labelledby="history-heading">
+          <div class="panel-top">
+            <div>
+              <h2 id="history-heading">Event Activity Log</h2>
+              <p class="muted-line">Verified submissions, approvals, assignments, and blockers</p>
+            </div>
+          </div>
+          <ol id="activity" class="records"></ol>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="assistant" aria-labelledby="assistant-title">
+    <form id="assistant-form">
+      <div class="dialog-top">
+        <h2 id="assistant-title">✦ ClubDesk Pulse AI</h2>
+        <button id="close-assistant" type="button" aria-label="Close planning assistant">×</button>
+      </div>
+      <p id="assistant-context"></p>
+      <div class="prompt-chips" id="assistant-prompts">
+        <button type="button" class="chip-btn" data-prompt="What should we do first to get this event ready?">What first?</button>
+        <button type="button" class="chip-btn" data-prompt="Who is available to take unassigned tasks?">Best assignee?</button>
+        <button type="button" class="chip-btn" data-prompt="Are there any schedule or volunteer conflicts?">Check conflicts</button>
+        <button type="button" class="chip-btn" data-prompt="Break down my next task.">My next step</button>
+      </div>
+      <label>Your question<textarea id="assistant-question" rows="3" maxlength="400" required></textarea></label>
+      <div id="assistant-reply" class="assistant-reply" hidden>
+        <p id="assistant-answer"></p>
+        <ul id="assistant-highlights"></ul>
+      </div>
+      <p class="error" id="assistant-status" role="status"></p>
+      <div class="dialog-actions"><button id="assistant-submit" type="submit" class="primary">Analyze Live Data</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="editor">
+    <form id="editor-form">
+      <div class="dialog-top">
+        <h2 id="editor-title"></h2>
+        <button id="close-editor" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div id="editor-fields"></div>
+      <p id="editor-error" class="error" role="alert"></p>
+      <div class="dialog-actions" id="editor-actions"></div>
+    </form>
+  </dialog>
+</body>
+</html>
